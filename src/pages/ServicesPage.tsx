@@ -256,6 +256,7 @@ export function ServicesPage({
                   <ResponsiveImage
                     src={service.image.src}
                     alt={service.image.alt}
+                    imgClassName={service.image.imgClassName}
                     className="w-full h-full object-cover"
                     fallbackLabel={service.title}
                   />

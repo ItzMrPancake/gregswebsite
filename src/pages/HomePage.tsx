@@ -65,7 +65,8 @@ export function HomePage({ onNavigate, onSelectServiceForEstimate }: HomePagePro
               <ResponsiveImage
                 src={SITE_IMAGES.hero.src}
                 alt={SITE_IMAGES.hero.alt}
-                className="w-full h-full lg:h-full object-cover"
+                variant="dark"
+                className="w-full h-full min-h-[280px] sm:min-h-[360px]"
                 fallbackLabel="Greg's Custom Tree Services — Wichita Falls Crew"
               />
               <div
@@ -73,7 +74,7 @@ export function HomePage({ onNavigate, onSelectServiceForEstimate }: HomePagePro
                 className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/50 to-transparent"
               />
               <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs text-white/95">
-                <span className="font-medium">Bucket Truck &amp; Sectional Rigging Crew</span>
+                <span className="font-medium">Harnessed Climber &amp; Sectional Rigging</span>
                 <span className="font-mono tabular-nums">{BUSINESS_INFO.hoursEmergency}</span>
               </div>
             </div>
@@ -152,6 +153,7 @@ export function HomePage({ onNavigate, onSelectServiceForEstimate }: HomePagePro
                     <ResponsiveImage
                       src={service.image.src}
                       alt={service.image.alt}
+                      imgClassName={service.image.imgClassName}
                       className="w-full h-full object-cover"
                       fallbackLabel={service.title}
                     />

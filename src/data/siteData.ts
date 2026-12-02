@@ -1,8 +1,3 @@
-import heroCrewImg from '../assets/images/hero_tree_crew_1796066217989.jpg';
-import treeRemovalImg from '../assets/images/service_tree_removal_1796066218178.jpg';
-import pruningCanopyImg from '../assets/images/service_pruning_canopy_1796066218377.jpg';
-import stumpGrindingImg from '../assets/images/service_stump_grinding_1796066219083.jpg';
-import stormCleanupImg from '../assets/images/work_storm_cleanup_1796066219188.jpg';
 import type { ServiceKind } from '../utils/estimateCalculator';
 
 export const BUSINESS_INFO = {
@@ -36,24 +31,25 @@ export const BUSINESS_INFO = {
 
 export const SITE_IMAGES = {
   hero: {
-    src: heroCrewImg,
-    alt: "Greg's Custom Tree Services crew safely pruning a mature Texas live oak in Wichita Falls",
+    src: './images/hero.jpg',
+    alt: 'Tree care climber in safety helmet and harness working along an elevated limb',
   },
-  removal: {
-    src: treeRemovalImg,
-    alt: 'Arborist in safety harness performing controlled sectional tree removal in a residential yard',
+  service1: {
+    src: './images/service-1.jpg',
+    alt: 'Arborist in high-visibility vest, helmet, and climbing spurs cutting a trunk section with a chainsaw',
+    imgClassName: 'object-[82%_25%]',
   },
-  pruning: {
-    src: pruningCanopyImg,
-    alt: 'Balanced and thinned pecan and oak canopy shading a residential Texas lawn',
+  service2: {
+    src: './images/service-2.jpg',
+    alt: 'Climber suspended on safety ropes inside a dense tree canopy pruning upper branches',
   },
-  stump: {
-    src: stumpGrindingImg,
-    alt: 'Commercial stump grinder clearing a residential yard stump down below grade',
+  service3: {
+    src: './images/service-3.jpg',
+    alt: 'Commercial stump grinder clearing a tree stump and surface roots in a residential lawn',
   },
-  storm: {
-    src: stormCleanupImg,
-    alt: 'Storm cleanup crew stacking oak logs and chipping brush along a residential driveway',
+  service4: {
+    src: './images/service-4.jpg',
+    alt: 'Crew worker in safety vest feeding storm-downed tree branches into a wood chipper',
   },
 } as const;
 
@@ -65,7 +61,7 @@ export interface ServiceDetail {
   summary: string;
   deliverables: string[];
   idealFor: string;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; imgClassName?: string };
 }
 
 export const SERVICES_CATALOG: ServiceDetail[] = [
@@ -82,7 +78,7 @@ export const SERVICES_CATALOG: ServiceDetail[] = [
       'Optional same-visit stump grinding and surface root clearance',
     ],
     idealFor: 'Dead trunks, root-heaving near slabs, and trees encroaching on power drops',
-    image: SITE_IMAGES.removal,
+    image: SITE_IMAGES.service1,
   },
   {
     id: 'crown-pruning',
@@ -97,7 +93,7 @@ export const SERVICES_CATALOG: ServiceDetail[] = [
       'Proper wound sealing practices during Texas oak wilt windows',
     ],
     idealFor: 'Overgrown shade canopies, low street/driveway limbs, and pecan nut production',
-    image: SITE_IMAGES.pruning,
+    image: SITE_IMAGES.service2,
   },
   {
     id: 'stump-grinding',
@@ -112,7 +108,7 @@ export const SERVICES_CATALOG: ServiceDetail[] = [
       'Mulch pile leveling or complete woodchip haul-off upon request',
     ],
     idealFor: 'Old yard stumps, driveway/sidewalk root bumps, and pre-fence installation',
-    image: SITE_IMAGES.stump,
+    image: SITE_IMAGES.service3,
   },
   {
     id: 'storm-cleanup',
@@ -127,7 +123,7 @@ export const SERVICES_CATALOG: ServiceDetail[] = [
       'Itemized scope documentation ready for homeowner insurance claims',
     ],
     idealFor: 'Split trunks, downed limbs blocking vehicles, and roof-resting branches',
-    image: SITE_IMAGES.storm,
+    image: SITE_IMAGES.service4,
   },
   {
     id: 'lot-clearing',
@@ -142,7 +138,10 @@ export const SERVICES_CATALOG: ServiceDetail[] = [
       'Chipped mulch dispersal or complete debris haul-off',
     ],
     idealFor: 'New home pads, shop/barn sites, and neglected backyard perimeters',
-    image: SITE_IMAGES.hero,
+    image: {
+      src: './images/work-8.jpg',
+      alt: 'Stump grinder and ground-clearing equipment working along a residential lawn',
+    },
   },
 ];
 
@@ -173,7 +172,10 @@ export const LOCAL_PROJECTS: LocalProject[] = [
     summary:
       'Lifted low-hanging canopy branches over a two-story brick roof and driveway while opening interior wind channels ahead of spring storm season.',
     highlights: ['Zero lawn turf ruts', 'Deadwood completely cleared', 'Brush chipped same afternoon'],
-    image: SITE_IMAGES.pruning,
+    image: {
+      src: './images/work-1.jpg',
+      alt: 'Mature Texas live oak tree with a wide, balanced shade canopy over green lawn',
+    },
   },
   {
     id: 'sunnyside-takedown',
@@ -186,7 +188,10 @@ export const LOCAL_PROJECTS: LocalProject[] = [
     summary:
       'Dismantled a hollow, storm-compromised hackberry leaning 4 feet from a detached workshop and overhead service line using controlled rigging blocks.',
     highlights: ['Sectional lowering over garage', 'Trunk bucked for firewood', 'Full rake & blow cleanup'],
-    image: SITE_IMAGES.removal,
+    image: {
+      src: './images/work-2.jpg',
+      alt: 'Climber on rigging ropes dismantling upper branches during a sectional tree removal',
+    },
   },
   {
     id: 'faith-village-storm',
@@ -199,7 +204,10 @@ export const LOCAL_PROJECTS: LocalProject[] = [
     summary:
       'Cleared a split 18-inch pecan leader blocking a residential driveway after overnight high winds, balanced the remaining crown, and chipped all brush.',
     highlights: ['Driveway opened within 2 hours', 'Split stub cleanly pruned', 'Curbside logs stacked neatly'],
-    image: SITE_IMAGES.storm,
+    image: {
+      src: './images/work-3.jpg',
+      alt: 'Tree cleanup crew feeding fallen storm branches into a residential wood chipper',
+    },
   },
   {
     id: 'sheppard-stumps',
@@ -212,7 +220,10 @@ export const LOCAL_PROJECTS: LocalProject[] = [
     summary:
       'Ground out three long-standing stumps and raised surface roots damaging mower blades, leaving clean level mulch beds ready for Bermuda sod.',
     highlights: ['Utility lines marked prior', 'Surface roots chased', 'Sidewalk swept spotless'],
-    image: SITE_IMAGES.stump,
+    image: {
+      src: './images/work-4.jpg',
+      alt: 'Freshly ground residential tree stump leveled with clean wood chips on green lawn',
+    },
   },
   {
     id: 'burkburnett-pecan-grove',
@@ -221,11 +232,14 @@ export const LOCAL_PROJECTS: LocalProject[] = [
     title: 'Storm-Weight Reduction on Heritage Pecan',
     neighborhood: 'Burkburnett · Wichita County',
     species: 'Mature Pecan (58 ft)',
-    scopeMetric: '45-ft Bucket Reach · 100% Haul-Off',
+    scopeMetric: '45-ft Canopy Reach · 100% Haul-Off',
     summary:
       'Removed heavy dead limbs and thinned end-weight along extended lateral branches to protect an outdoor patio and metal shop roof.',
-    highlights: ['Bucket truck street access', 'Balanced canopy symmetry', 'Zero debris left behind'],
-    image: SITE_IMAGES.hero,
+    highlights: ['Controlled limb lowering', 'Balanced canopy symmetry', 'Zero debris left behind'],
+    image: {
+      src: './images/work-5.jpg',
+      alt: 'Healthy mature pecan tree canopy with bright green foliage against clear blue sky',
+    },
   },
   {
     id: 'iowa-park-cottonwood',
@@ -238,7 +252,42 @@ export const LOCAL_PROJECTS: LocalProject[] = [
     summary:
       'Removed a brittle, top-dying cottonwood beside a residential fence line and ground the 38-inch stump down below soil grade.',
     highlights: ['Fence panels untouched', '38-inch stump cleared', 'Full yard cleanup'],
-    image: SITE_IMAGES.removal,
+    image: {
+      src: './images/work-6.jpg',
+      alt: 'Large freshly felled tree trunk showing clean chainsaw notch and felling cut',
+    },
+  },
+  {
+    id: 'lakeside-storm-limbs',
+    category: 'storm-cleanup',
+    categoryLabel: 'Storm Cleanup',
+    title: 'High-Wind Oak Hanger Clearing & Roof Relief',
+    neighborhood: 'Lakeside City · Wichita County',
+    species: 'Post Oak',
+    scopeMetric: 'Emergency Dispatch · Zero Roof Damage',
+    summary:
+      'Rigged and lowered two storm-cracked post oak limbs suspended above a residential roof ridge, then chipped and hauled all fallen brush.',
+    highlights: ['Roof shingles protected', 'Hangers safely lowered', 'Driveway blown clean'],
+    image: {
+      src: './images/work-7.jpg',
+      alt: 'Storm-topped tree trunk secured with rigging lines and ground safety spotter in hard hat',
+    },
+  },
+  {
+    id: 'holliday-stump-clearing',
+    category: 'stump-grinding',
+    categoryLabel: 'Stump Grinding',
+    title: 'Backyard Stump Grind & Fence-Line Brush Clearing',
+    neighborhood: 'Holliday · Wichita County',
+    species: 'Mesquite & Hackberry',
+    scopeMetric: '4 Stumps · Fence Line Opened',
+    summary:
+      'Ground four old backyard stumps below grade and cleared overgrown mesquite saplings along the back fence so a new privacy fence could be set.',
+    highlights: ['Narrow gate access', 'Surface roots leveled', 'Ready for fence posts'],
+    image: {
+      src: './images/work-8.jpg',
+      alt: 'Tracked commercial stump grinder grinding a yard stump next to fresh wood chips',
+    },
   },
 ];
 
